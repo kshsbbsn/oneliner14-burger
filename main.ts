@@ -13,11 +13,15 @@ if (entry.includes("\n")) {
   throw new Error("Entry must be a single line");
 }
 
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+
 const outPath = "/output/entry.txt";
 try {
-  await Bun.write(outPath, entry + "\n");
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, entry + "\n");
 } catch {
-  await Bun.write("./entry.txt", entry + "\n");
+  writeFileSync("./entry.txt", entry + "\n");
 }
 
 console.log(entry);
